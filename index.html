@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFORMÁTICA - AVALIAÇÃO 1</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --accent: #3182ce;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 12px 60px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      border-top: 6px solid #63b3ed;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+    }
+
+    .header-card h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .header-card .subtitle {
+      font-size: 0.94rem;
+      opacity: 0.92;
+    }
+
+    .badge-total {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timer-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 145px;
+      transition: all 0.3s ease;
+    }
+
+    .timer-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.9;
+      font-weight: 700;
+    }
+
+    .timer-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .timer-box.warning {
+      background: #dc2626;
+      border-color: #fecaca;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.65);
+      animation: pulseAlert 1s infinite alternate;
+    }
+
+    @keyframes pulseAlert {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .rules-box {
+      background: var(--warn-bg);
+      border-left: 5px solid var(--warn-border);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .rules-box h2 {
+      font-size: 1.02rem;
+      color: #92400e;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .rules-box ul {
+      padding-left: 20px;
+      color: #78350f;
+      font-size: 0.92rem;
+    }
+
+    .rules-box li {
+      margin-bottom: 5px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .required-star {
+      color: #dc2626;
+      margin-left: 3px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #ffffff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.18);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #f8fafc;
+      font-size: 0.96rem;
+    }
+
+    .option-label:hover {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+
+    .option-label.selected-opt {
+      border-color: var(--primary-light);
+      background: #dbeafe;
+      font-weight: 600;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary-light);
+      transform: scale(1.15);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(26, 54, 93, 0.22);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+    }
+
+    .alert-box {
+      display: none;
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      color: var(--error-text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .timeout-banner {
+      display: none;
+      background: #fee2e2;
+      border: 2px solid #dc2626;
+      color: #7f1d1d;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .progress-bar-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-light), #38bdf8);
+      transition: width 0.3s ease;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      white-space: pre-line;
+    }
+
+    .q-points {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .q-desc {
+      margin-bottom: 14px;
+      color: #334155;
+      font-size: 0.97rem;
+      white-space: pre-line;
+    }
+
+    .reading-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary-light);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+      color: #1e293b;
+    }
+
+    .reading-box blockquote {
+      font-style: italic;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+
+    .reading-box .source {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .q-image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px auto 16px;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .q-image-wrap img {
+      max-width: 300px;
+      max-height: 190px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .q-image-wrap.icon-img img {
+      max-width: 110px;
+      max-height: 75px;
+    }
+
+    .q-image-wrap.large-comic img {
+      max-width: 540px;
+      max-height: 380px;
+    }
+
+    @media (max-width: 600px) {
+      .q-image-wrap img {
+        max-width: 240px;
+        max-height: 165px;
+      }
+      .q-image-wrap.large-comic img {
+        max-width: 100%;
+        max-height: 340px;
+      }
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      gap: 12px;
+    }
+
+    .fs-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .score-display {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary-light);
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .student-summary {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px auto;
+      max-width: 560px;
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .review-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-item.ok {
+      border-color: var(--success-border);
+      background: #f0fdf4;
+    }
+
+    .review-item.err {
+      border-color: var(--error-border);
+      background: #fef2f2;
+    }
+
+    .review-status {
+      font-weight: 700;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    .review-item.ok .review-status {
+      color: var(--success-text);
+    }
+
+    .review-item.err .review-status {
+      color: var(--error-text);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .header-card {
+        position: static;
+      }
+      .no-print, .timer-box {
+        display: none !important;
+      }
+      .card, .review-item {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div>
+        <h1>INFORMÁTICA - AVALIAÇÃO 1</h1>
+        <div class="subtitle">Avaliação Individual • Questões em Ordem Aleatória</div>
+        <div class="badge-total">96 Questões • Total: 100,00 pontos • Tempo: 70 min</div>
+      </div>
+
+      <div class="timer-box" id="timer-box">
+        <div class="timer-label">Tempo Restante</div>
+        <div class="timer-value" id="timer-display">70:00</div>
+      </div>
+    </div>
+
+    <!-- TELA 1: ACESSO E IDENTIFICAÇÃO -->
+    <div id="login-screen">
+      <div class="rules-box">
+        <h2>Regulamento da Avaliação</h2>
+        <ul>
+          <li><strong>Proibido o uso de celular:</strong> É proibido fotografar, utilizar ou deixar o celular à mostra durante a avaliação. O descumprimento acarretará a perda da nota.</li>
+          <li><strong>Avaliação individual:</strong> Qualquer forma de comunicação com colegas resultará em anulação da prova.</li>
+          <li><strong>Consulta não permitida:</strong> Nenhuma forma de consulta é autorizada durante a avaliação.</li>
+          <li><strong>Tempo de duração (70 minutos):</strong> Ao iniciar, a avaliação entrará em tela cheia (você pode pressionar <code>ESC</code> a qualquer momento para sair da tela cheia). Ao término dos 70 minutos, a prova será encerrada automaticamente e apenas as questões respondidas serão contabilizadas.</li>
+          <li><strong>Navegação sequencial:</strong> As questões são apresentadas uma por vez em ordem aleatória e só avançam após serem respondidas.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Identificação e Liberação da Prova</div>
+        <div id="login-alert" class="alert-box"></div>
+
+        <div class="form-group">
+          <label class="field-label" for="exam-password">SENHA DA AVALIAÇÃO <span class="required-star">*</span></label>
+          <input type="password" id="exam-password" placeholder="Digite a senha informada pelo professor" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="student-name">NOME COMPLETO <span class="required-star">*</span></label>
+          <input type="text" id="student-name" placeholder="Digite seu nome completo" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="student-turma">ESCOLHA SUA TURMA <span class="required-star">*</span></label>
+          <select id="student-turma">
+            <option value="" selected disabled>-- Selecione sua turma --</option>
+            <option value="Informática A">Informática A</option>
+            <option value="Informática B">Informática B</option>
+            <option value="Informática C">Informática C</option>
+            <option value="Informática D">Informática D</option>
+          </select>
+        </div>
+
+        <div style="text-align: right; margin-top: 20px;">
+          <button type="button" id="start-btn" class="btn">Iniciar Avaliação</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA 2: QUESTÃO ATUAL (UMA POR VEZ) -->
+    <div id="quiz-screen" style="display: none;">
+      <div class="card">
+        <div class="progress-bar-wrap">
+          <div class="progress-info">
+            <span id="progress-text">Questão 1 de 96</span>
+            <span id="student-badge"></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="current-question-box"></div>
+
+        <div class="nav-footer">
+          <span class="fs-hint">Pressione ESC para sair da tela cheia a qualquer momento.</span>
+          <button type="button" id="next-btn" class="btn" disabled>Próxima Questão</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA 3: RESULTADO E REVISÃO -->
+    <div id="result-screen" style="display: none;">
+      <div class="card" style="text-align: center;">
+        <div id="timeout-banner" class="timeout-banner">
+          TEMPO ESGOTADO! A avaliação foi encerrada automaticamente ao final dos 70 minutos e contabilizou apenas as questões respondidas.
+        </div>
+        <h2 style="color: var(--primary); font-size: 1.55rem;">Avaliação Concluída!</h2>
+        <div class="score-display" id="final-score">0,00 / 100,00 pts</div>
+        <div class="student-summary" id="student-summary" style="text-align: left;"></div>
+        <p style="color: #475569; font-size: 0.95rem;">Informe sua pontuação ao professor e confira o gabarito abaixo.</p>
+        <div class="no-print" style="margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn" onclick="window.print()">Imprimir / Salvar PDF</button>
+          <button type="button" id="toggle-review-btn" class="btn btn-success">Ocultar / Mostrar Gabarito</button>
+        </div>
+      </div>
+
+      <div class="card" id="review-container">
+        <div class="section-title">Gabarito — Erros e Acertos</div>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SENHA_PROVA = "2011199503061997";
+    const TEMPO_TOTAL_SEGUNDOS = 70 * 60; // 70 minutos
+
+    const rawQuestions = [
+      {
+        id: 1,
+        points: 5,
+        title: "INTERPRETAÇÃO DE TEXTO E TIRINHA — INTELIGÊNCIA ARTIFICIAL",
+        readingHtml: `
+          <div class="reading-box">
+            <strong>Leia atentamente o texto abaixo e a tirinha:</strong>
+            <blockquote>
+              "Ferramentas de inteligência artificial já são capazes de escrever roteiros, produzir imagens, compor músicas e até criar vozes que imitam artistas reais. Embora ampliem a produtividade e abram novas possibilidades criativas, especialistas alertam que o uso indiscriminado dessas tecnologias pode levar à perda da originalidade humana e a uma produção cultural massificada."
+            </blockquote>
+            <div class="source">(Fonte: Revista Galileu, adaptado, 2023)</div>
+          </div>
+        `,
+        description: "Com base na leitura da reportagem e nos diálogos apresentados na tirinha, qual é a principal reflexão transmitida sobre a relação entre a Inteligência Artificial e o ser humano?",
+        image: "./iaquestao1.png",
+        imgClass: "large-comic",
+        options: [
+          "A Inteligência Artificial deve atuar como ferramenta aliada para auxiliar nas tarefas repetitivas, cabendo ao ser humano preservar sua criatividade, empatia e senso crítico para não perder sua essência nem massificar a cultura.",
+          "A Inteligência Artificial substituirá completamente todas as profissões humanas em curto prazo, tornando desnecessário o desenvolvimento da criatividade e das emoções.",
+          "O avanço tecnológico é o único responsável pelo desemprego mundial, devendo o uso de máquinas e softwares ser proibido nos ambientes de trabalho.",
+          "As máquinas já possuem sentimentos, sonhos e história própria iguais aos dos seres humanos, superando a capacidade humana de cuidar das pessoas.",
+          "O uso indiscriminado da Inteligência Artificial garante maior originalidade cultural sem nenhum risco de padronização das produções humanas."
+        ],
+        correct: "A Inteligência Artificial deve atuar como ferramenta aliada para auxiliar nas tarefas repetitivas, cabendo ao ser humano preservar sua criatividade, empatia e senso crítico para não perder sua essência nem massificar a cultura."
+      },
+      {
+        id: 2,
+        points: 1,
+        title: "IDENTIFIQUE O CABO",
+        description: "Fio longo e estreito com conectores retangulares em ambas as extremidades. É usado para conectar discos rígidos a placas-mãe e geralmente é flexível, leve. Na figura a cor é vermelha.",
+        image: "./cabosata.png",
+        options: ["COOLER", "HDMI", "SSD", "SATA", "VGA"],
+        correct: "SATA"
+      },
+      {
+        id: 3,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "A figura mostra uma hélice de cor preta dentro de uma circunferência, sobreposta a um dissipador de calor, com fio elétrico.",
+        image: "./coller.jpg",
+        options: ["PROCESSADOR", "COOLER", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "COOLER"
+      },
+      {
+        id: 4,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "Chip pequeno, quadrado ou retangular, com pinos na parte inferior. Ele contém circuitos que realizam cálculos e analisa instruções, essencial para o funcionamento do computador.",
+        image: "./cpu.jpg",
+        options: ["COOLER", "PROCESSADOR", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "PROCESSADOR"
+      },
+      {
+        id: 5,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "Módulo retangular e plano, geralmente de alguns centímetros de comprimento. Tem pinos de metal em uma das extremidades para conexão à placa-mãe. A superfície é coberta por chips de memória, que são pequenos quadrados ou retângulos.",
+        image: "./ram.png",
+        options: ["COOLER", "PROCESSADOR", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "RAM", "SSD"],
+        correct: "RAM"
+      },
+      {
+        id: 6,
+        points: 1,
+        title: "IDENTIFIQUE O CABO",
+        description: "Fio longo e retangular, com conectores em ambas as extremidades. Cada conector tem um formato trapezoidal, com um lado mais largo e bordas arredondadas. O cabo é flexível e geralmente possui uma camada externa de borracha ou plástico, que pode ser preta ou em outras cores. É usado para transmitir áudio e vídeo entre dispositivos, como TVs, computadores e consoles de videogame.",
+        image: "./hdmi.png",
+        options: ["SATA", "COOLER", "HDMI", "SSD", "VGA"],
+        correct: "HDMI"
+      },
+      {
+        id: 7,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "Figura de uma placa, componente retangular, com uma superfície metálica. Na parte inferior, possui pinos ou conectores para encaixar na placa-mãe do computador. Na lateral, há uma porta RJ-45, que se parece com um pequeno retângulo que serve de encaixe para um determinado cabo.",
+        image: "./placarede.png",
+        options: ["COOLER", "PROCESSADOR", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "PLACA DE REDE"
+      },
+      {
+        id: 8,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "Figura de uma placa, na parte inferior, possui conectores para se encaixar na placa-mãe. Geralmente, apresenta várias portas de saída, como conectores para fones de ouvido, microfone e caixas de som, que são circulares e coloridos.",
+        image: "./placasom.png",
+        options: ["SATA", "COOLER", "PROCESSADOR", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "PLACA DE SOM"
+      },
+      {
+        id: 9,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "Figura de uma placa, com uma superfície metálica e coolers. Na parte inferior, possui pinos ou conectores para se encaixar na placa-mãe. Na lateral, há uma ou mais portas de saída, como HDMI ou DisplayPort, que são retangulares e permitem conectar monitores.",
+        image: "./placavideo.png",
+        options: ["PROCESSADOR", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "PLACA DE VIDEO"
+      },
+      {
+        id: 10,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "Figura de uma placa, um painel retangular, geralmente do tamanho de uma folha de papel A4. Sua superfície é feita de material rígido e é coberta com circuitos, trilhas e componentes eletrônicos visíveis, como chips e capacitores. Nos cantos, há conectores para a fonte de alimentação, a CPU e a memória RAM. Também possui soquetes para placas de expansão, como de vídeo e áudio. As bordas têm portas de entrada e saída, como USB, HDMI e Ethernet, que são texturizadas.",
+        image: "./placamae.jpg",
+        options: ["COOLER", "PROCESSADOR", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "PLACA-MÃE"
+      },
+      {
+        id: 11,
+        points: 1,
+        title: "IDENTIFIQUE O DISPOSITIVO",
+        description: "Dispositivo retangular e fino, geralmente do tamanho de um cartão de crédito. Sua superfície é lisa e pode ser metálica ou plástica, frequentemente em cores como preto ou prata. Na parte inferior, possui conectores que se encaixam na placa-mãe. Leve e não tem partes móveis. É usado para armazenar dados e oferece acesso rápido às informações, tornando-o ideal para melhorar o desempenho de computadores e laptops.",
+        image: "./ssd.jpg",
+        options: ["COOLER", "PROCESSADOR", "PLACA DE REDE", "PLACA DE SOM", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "SSD"
+      },
+      {
+        id: 12,
+        points: 1,
+        title: "IDENTIFIQUE O CABO",
+        description: "Fio longo e robusto, geralmente com cerca de 1,5 a 2 metros de comprimento. Ele tem conectores retangulares em ambas as extremidades, que são mais largos em um lado e possuem vários pinos metálicos alinhados em duas fileiras. Os conectores têm um formato trapezoidal, com parafusos nas laterais para fixação. O cabo é flexível e pode ter uma camada externa de plástico, normalmente na cor preta ou azul. É usado para transmitir sinais de vídeo entre um computador e um monitor.",
+        image: "./vga.jpg",
+        options: ["COOLER", "PROCESSADOR", "PLACA DE REDE", "VGA", "PLACA DE VIDEO", "PLACA-MÃE", "SSD"],
+        correct: "VGA"
+      },
+      {
+        id: 13,
+        points: 1,
+        title: "SOBRE O VÍDEO A HISTÓRIA DAS COISAS:\n1 - MOSTRA OS PROBLEMAS SOCIAIS E AMBIENTAIS QUE O CAPITALISMO GLOBALIZANTE PROVOCA NO MUNDO.\n2 - ABORDA A EXPLORAÇÃO DOS ESTADOS UNIDOS SOBRE OS PAÍSES SUBDESENVOLVIDOS, ONDE A MÃO-DE-OBRA É ABUNDANTE E BARATA.\n3 - NÃO ABORDA O TEMA CONSUMISMO DA SOCIEDADE.",
+        options: [
+          "APENAS A ALTERNATIVA 1 ESTÁ CORRETA",
+          "APENAS A ALTERNATIVA 2 ESTÁ CORRETA",
+          "APENAS A ALTERNATIVA 3 ESTÁ CORRETA",
+          "AS ALTERNATIVAS 1 E 2 ESTÃO CORRETAS",
+          "AS ALTERNATIVAS 1, 2 E 3 ESTÃO CORRETAS"
+        ],
+        correct: "AS ALTERNATIVAS 1 E 2 ESTÃO CORRETAS"
+      },
+      {
+        id: 14,
+        points: 1,
+        title: "A INFORMÁTICA NASCEU DA IDEIA DE AUXILIAR O HOMEM NOS TRABALHOS ROTINEIROS E REPETITIVOS, EM GERAL DE CÁLCULO E GERENCIAMENTO. UMA DAS DEFINIÇÕES MAIS COMUNS ACEITAS HOJE EM DIA É:",
+        options: [
+          "ARMAZENA OS DOCUMENTOS DO USUARIO E PROGRAMAS",
+          "EXECUTA PROGRAMAS, FAZ CALCULOS E TOMA DECISÕES",
+          "RESPONSÁVEL POR INTERLIGAR AS PEÇAS",
+          "NÃO SALVA OS DADOS COM A PERDA DE ENERGIA",
+          "CIENCIA QUE ESTUDA O TRATAMENTO AUTOMATICO E RACIONAL DA INFORMAÇÃO"
+        ],
+        correct: "CIENCIA QUE ESTUDA O TRATAMENTO AUTOMATICO E RACIONAL DA INFORMAÇÃO"
+      },
+      {
+        id: 15,
+        points: 1,
+        title: "DEFINIÇÃO DE OBSOLESCÊNCIA PLANEJADA OU PROGRAMADA",
+        options: [
+          "TECNICA QUE NOS CONVENCE A TROCAR O EQUIPAMENTO PORQUE ESTÁ OBSOLETO, MESMO EM PERFEITO ESTADO DE USO",
+          "OS PRODUTOS SÃO SUSTENTÁVEIS",
+          "OS PRODUTOS DEIXAM DE FUNCIONAR NUM CURTO ESPAÇO DE TEMPO",
+          "PENSAMENTOS NEGATIVOS ADQUIRIDOS PELA PESSOA",
+          "NDA"
+        ],
+        correct: "OS PRODUTOS DEIXAM DE FUNCIONAR NUM CURTO ESPAÇO DE TEMPO"
+      },
+      {
+        id: 16,
+        points: 1,
+        title: "DEFINIÇÃO DE OBSOLESCENCIA PERCEPTIVA",
+        options: [
+          "OS PRODUTOS SÃO SUSTENTÁVEIS",
+          "É UMA SUPER DIOXINA",
+          "OS PRODUTOS DEIXAM DE FUNCIONAL RAPIDAMENTE",
+          "TECNICA QUE NOS CONVENCE A TROCAR DE EQUIPAMENTO PORQUE ESTÁ ULTRAPASSADO",
+          "NDA"
+        ],
+        correct: "TECNICA QUE NOS CONVENCE A TROCAR DE EQUIPAMENTO PORQUE ESTÁ ULTRAPASSADO"
+      },
+      {
+        id: 17,
+        points: 1,
+        title: "O COMANDO CTRL + B NO POWERPOINT TEM A FUNÇÃO DE DELETAR O TEXTO",
+        options: ["VERDADEIRO", "FALSO"],
+        correct: "FALSO"
+      },
+      {
+        id: 18,
+        points: 1,
+        title: "O QUE É UMA PLACA OFFBOARD?",
+        options: ["PLACA NÃO REMOVÍVEL DA PLACA-MÃE", "PLACA REMOVÍVEL DA PLACA-MÃE"],
+        correct: "PLACA REMOVÍVEL DA PLACA-MÃE"
+      },
+      {
+        id: 19,
+        points: 1,
+        title: "O SPAM É UMA MENSAGEM INDESEJADA.",
+        options: ["VERDADEIRO", "FALSO"],
+        correct: "VERDADEIRO"
+      },
+      {
+        id: 20,
+        points: 1,
+        title: "COMPUTADOR É...",
+        options: [
+          "UMA OBSOLESCÊNCIA PLANEJADA",
+          "UM DISPOSITIVO REMOVIVEL DE ARMAZENAMENTO",
+          "UM SISTEMA CONSTITUIDO POR HARDWARE, SOFTWARE E USUARIO",
+          "UM DISCO DURO",
+          "SOMENTE O HARDWARE"
+        ],
+        correct: "UM SISTEMA CONSTITUIDO POR HARDWARE, SOFTWARE E USUARIO"
+      },
+      {
+        id: 21,
+        points: 1,
+        title: "O TERMO INFORMÁTICA PROVÉM DA CONTRAÇÃO DE QUAIS PALAVRAS:",
+        options: [
+          "HARDWARE E SOFTWARE",
+          "SISTEMA OPERACIONAL E OFFICE",
+          "WINDOWS E WORD",
+          "INFORMAÇÃO AUTOMÁTICA",
+          "NDA"
+        ],
+        correct: "INFORMAÇÃO AUTOMÁTICA"
+      },
+      {
+        id: 22,
+        points: 1,
+        title: "OS TRÊS PILARES BÁSICOS DA INFORMÁTICA SÃO:",
+        options: [
+          "WINDOWS, OFFBOARD E ONBOARD",
+          "HARDWARE, SOFTWARE E USUÁRIO",
+          "PROCESSADOR, RAM, PLACA-MÃE",
+          "BIT, BYTE E KILOBYTE",
+          "NDA"
+        ],
+        correct: "HARDWARE, SOFTWARE E USUÁRIO"
+      },
+      {
+        id: 23,
+        points: 1,
+        title: "SÃO EXEMPLOS DE PERIFÉRICOS EXCLUSIVAMENTE DE SAÍDA DE DADOS:",
+        options: [
+          "TECLADO E MOUSE",
+          "MONITOR, IMPRESSORA E CAIXAS DE SOM",
+          "MICROFONE E SCANNER",
+          "WEBCAM E TECLADO",
+          "NDA"
+        ],
+        correct: "MONITOR, IMPRESSORA E CAIXAS DE SOM"
+      },
+      {
+        id: 24,
+        points: 1,
+        title: "O QUE É O HARDWARE NA COMPUTAÇÃO",
+        options: ["PARTE LÓGICA", "PARTE FISICA", "PARTE ONBOARD", "PARTE OFFBOARD", "NDA"],
+        correct: "PARTE FISICA"
+      },
+      {
+        id: 25,
+        points: 1,
+        title: "QUAIS SÃO OS ATALHOS DE TECLADO UTILIZADOS RESPECTIVAMENTE PARA COPIAR E COLAR UM TEXTO OU ARQUIVO?",
+        options: [
+          "CTRL + X e CTRL + Z",
+          "CTRL + C e CTRL + V",
+          "CTRL + S e CTRL + P",
+          "CTRL + A e CTRL + B",
+          "NDA"
+        ],
+        correct: "CTRL + C e CTRL + V"
+      },
+      {
+        id: 26,
+        points: 1,
+        title: "COMO SÃO DENOMINADOS OS DIGITOS 0 E 1 NA LINGUAGEM BINÁRIA",
+        options: ["BYTE", "KILOBYTE", "BIT", "GIGABYTE", "MEGABYTE"],
+        correct: "BIT"
+      },
+      {
+        id: 27,
+        points: 1,
+        title: "COMO O COMPUTADOR UTILIZA DEZENAS, CENTENAS E ATÉ BILHÕES DE CARACTERES, UTILIZA-SE CERTAS UNIDADES DE MEDIDAS EM BYTE. QUAIS SÃO ESSAS MEDIDAS EM ORDEM CRESCENTE?",
+        options: [
+          "BYTE, TB, KB, MB, GB, PB",
+          "BYTE, GB, KB, MB, TB, PB",
+          "BYTE, MB, KB, GB, TB, PB",
+          "BYTE, KB, MB, GB, TB, PB",
+          "KB, BYTE, MB, GB, TB, PB"
+        ],
+        correct: "BYTE, KB, MB, GB, TB, PB"
+      },
+      {
+        id: 28,
+        points: 1,
+        title: "QUANTOS BITS TEM DUAS LETRAS?",
+        options: ["1", "2", "4", "8", "16"],
+        correct: "16"
+      },
+      {
+        id: 29,
+        points: 1,
+        title: "QUANTOS BYTES TEM 3 CARACTERES",
+        options: ["8", "12", "24", "3"],
+        correct: "3"
+      },
+      {
+        id: 30,
+        points: 1,
+        title: "QUAL O TERMO TÉCNICO DADO AO COMPUTADOR DE MESA?",
+        options: ["LAPTOP", "SMARTPHONE", "TABLET", "DESKTOP", "NDA"],
+        correct: "DESKTOP"
+      },
+      {
+        id: 31,
+        points: 1,
+        title: "O MICROFONE É UM DISPOSITIVO DE SAIDA DE INFORMAÇÕES.",
+        options: ["FALSO", "VERDADEIRO"],
+        correct: "FALSO"
+      },
+      {
+        id: 32,
+        points: 1,
+        title: "É UM TIPO DE MEMÓRIA QUE POSSUI INFORMAÇÕES PRÉ-ESCRITAS, CONHECIDA COMO MEMÓRIA APENAS DE LEITURA, ESSAS INFORMAÇÕES SÃO GRAVADAS PELO FABRICANTE EM UM TIPO ESPECÍFICO DE CIRCUITO INTEGRADO, ESSE CIRCUITO ESTÁ NA PLACA-MÃE DO COMPUTADOR",
+        options: ["RAM", "ROM"],
+        correct: "ROM"
+      },
+      {
+        id: 33,
+        points: 1,
+        title: "HARDWARE RESPONSÁVEL PELA COMUNICAÇÃO ENTRE OS COMPUTADORES.",
+        options: ["PLACA DE SOM", "PLACA DE REDE", "PLACA DE VÍDEO"],
+        correct: "PLACA DE REDE"
+      },
+      {
+        id: 34,
+        points: 1,
+        title: "TRAZ UM CHIP QUE DESENHA AS IMAGENS EXIBIDAS NA TELA, DESAFOGANDO A CPU E MELHORANDO BASTANTE O DESEMPENHO DO MICRO EM GAMES E EDIÇÕES DE VÍDEO.",
+        options: ["PLACA DE SOM", "PLACA DE REDE", "PLACA DE VÍDEO"],
+        correct: "PLACA DE VÍDEO"
+      },
+      {
+        id: 35,
+        points: 1,
+        title: "RESPONSÁVEL PELA CONVERSÃO DE INFORMAÇÕES DIGITAIS EM SONS ANALÓGICOS, QUE SÃO REPRODUZIDOS PELAS CAIXAS DE SOM DO MICRO.",
+        options: ["PLACA DE SOM", "PLACA DE REDE", "PLACA DE VÍDEO"],
+        correct: "PLACA DE SOM"
+      },
+      {
+        id: 36,
+        points: 1,
+        title: "TEM A FUNÇÃO DE PROTEGER APARELHOS ELETRÔNICOS DAS VARIAÇÕES DE TENSÃO QUE RECEBE DA REDE ELÉTRICA. PORTANTO, SUAS TOMADAS DEVEM TRAZER ENERGIA ESTABILIZADA, DIFERENTE DA ENERGIA QUE VEM DA RUA, EXPOSTA A VARIAÇÕES.",
+        options: ["PLACA-MÃE", "ESTABILIZADOR", "RAM", "HD"],
+        correct: "ESTABILIZADOR"
+      },
+      {
+        id: 37,
+        points: 1,
+        title: "QUAL O NOME DO CHIP QUE FAZ OS CÁLCULOS E TOMA AS DECISÕES, DE ACORDO COM AS INSTRUÇÕES ARMAZENADAS NA MEMÓRIA?",
+        options: ["RAM", "ROM", "HD", "PROCESSADOR", "PLACA-MAE"],
+        correct: "PROCESSADOR"
+      },
+      {
+        id: 38,
+        points: 1,
+        title: "QUAL O NOME DA PLACA DO COMPUTADOR ONDE FICAM INSTALADOS TODOS OS DISPOSITIVOS ELETRÔNICOS NECESSÁRIOS PARA O PERFEITO FUNCIONAMENTO DO HARDWARE?",
+        options: ["RAM", "ROM", "PROCESSADOR", "PLACA-MÃE", "HD"],
+        correct: "PLACA-MÃE"
+      },
+      {
+        id: 39,
+        points: 1,
+        title: "QUAL O NOME DO LOCAL ONDE SE INSTALAM AS PLACAS DE CONEXÃO DOS PERIFÉRICOS?",
+        options: ["DRIVER", "DRIVE", "SLOT"],
+        correct: "SLOT"
+      },
+      {
+        id: 40,
+        points: 1,
+        title: "QUAL O PRINCIPAL PROGRAMA QUE É EXECUTADO NA MEMÓRIA RAM?",
+        options: ["HARDWARE", "CPU", "SISTEMA OPERACIONAL", "PLACA DE REDE", "NDA"],
+        correct: "SISTEMA OPERACIONAL"
+      },
+      {
+        id: 41,
+        points: 1,
+        title: "É UM DISPOSITIVO NÃO VOLÁTIL",
+        options: ["RAM", "HD", "S.O.", "NDA"],
+        correct: "HD"
+      },
+      {
+        id: 42,
+        points: 1,
+        title: "POR QUE A MEMÓRIA RAM É CONSIDERADA VOLÁTIL?",
+        options: [
+          "PORQUE ELA FAZ OS CÁLCULOS LÓGICOS E ARITMÉTICOS",
+          "PORQUE É UMA SEQUÊNCIA LÓGICA PARA SOLUCIONAR PROBLEMAS",
+          "PORQUE SE O COMPUTADOR FOR DESLIGADO ELA PERDE TODOS OS DADOS ARMAZENADOS",
+          "PORQUE SE O COMPUTADOR FOR DESLIGADO ELA MANTÉM OS DADOS GRAVADOS PERMANENTEMENTE",
+          "NDA"
+        ],
+        correct: "PORQUE SE O COMPUTADOR FOR DESLIGADO ELA PERDE TODOS OS DADOS ARMAZENADOS"
+      },
+      {
+        id: 43,
+        points: 1,
+        title: "FUNÇÃO DA FERRAMENTA SELECIONADA ABAIXO:",
+        description: "Figura com quatro linhas horizontais empilhadas, todas alinhadas uniformemente à esquerda e à direita",
+        image: "./justificado.jpg",
+        imgClass: "icon-img",
+        options: ["JUSTIFICA O TEXTO", "ALINHA A ESQUERDA", "ALINHA A DIREITA", "CENTRALIZA O TEXTO"],
+        correct: "JUSTIFICA O TEXTO"
+      },
+      {
+        id: 44,
+        points: 1,
+        title: "FUNÇÃO DA FERRAMENTA SELECIONADA ABAIXO:",
+        description: "Figura com várias linhas horizontais empilhadas, todas alinhadas ao centro",
+        image: "./centralizado.jpg",
+        imgClass: "icon-img",
+        options: ["JUSTIFICA O TEXTO", "ALINHA A ESQUERDA", "ALINHA A DIREITA", "CENTRALIZA O TEXTO"],
+        correct: "CENTRALIZA O TEXTO"
+      },
+      {
+        id: 45,
+        points: 1,
+        title: "FUNÇÃO DA FERRAMENTA SELECIONADA ABAIXO:",
+        description: "Figura com várias linhas horizontais empilhadas, todas alinhadas à esquerda",
+        image: "./aesquerda.jpg",
+        imgClass: "icon-img",
+        options: ["JUSTIFICA O TEXTO", "ALINHA A ESQUERDA", "ALINHA A DIREITA", "CENTRALIZA O TEXTO"],
+        correct: "ALINHA A ESQUERDA"
+      },
+      {
+        id: 46,
+        points: 1,
+        title: "FUNÇÃO DA FERRAMENTA SELECIONADA ABAIXO:",
+        description: "Figura com várias linhas horizontais empilhadas, todas alinhadas à direita",
+        image: "./adireita.jpg",
+        imgClass: "icon-img",
+        options: ["JUSTIFICA O TEXTO", "ALINHA A ESQUERDA", "ALINHA A DIREITA", "CENTRALIZA O TEXTO"],
+        correct: "ALINHA A DIREITA"
+      },
+      {
+        id: 47,
+        points: 1,
+        title: "FUNÇÃO DA FERRAMENTA SELECIONADA ABAIXO:",
+        description: "Barra de ferramenta com o N destacado.",
+        image: "./negrito.jpg",
+        imgClass: "icon-img",
+        options: [
+          "SUBLINHA O TEXTO",
+          "ATIVA A CAIXA DE IMPRESSÃO DO TEXTO",
+          "NEGRITA O TEXTO",
+          "FECHA O ARQUIVO",
+          "ATIVA UM NOVO ARQUIVO",
+          "SELECIONA TODO O TEXTO"
+        ],
+        correct: "NEGRITA O TEXTO"
+      },
+      {
+        id: 48,
+        points: 1,
+        title: "NOME DO DISPOSITIVO RESPONSÁVEL POR PROVER ELETRICIDADE AO PC?",
+        options: ["RAM", "CPU", "HD", "CAIXA DE SOM", "FONTE DE ALIMENTAÇÃO"],
+        correct: "FONTE DE ALIMENTAÇÃO"
+      },
+      {
+        id: 49,
+        points: 1,
+        title: "QUAL O NOME DO EQUIPAMENTO RESPONSÁVEL POR ELIMINAR O CALOR GERADO PELO TRABALHO DOS COMPONENTES DO PC?",
+        options: ["CPU", "RAM", "COLLER", "HD"],
+        correct: "COLLER"
+      },
+      {
+        id: 50,
+        points: 1,
+        title: "POSSIBILIDADE DE ESCOLHER EXATAMENTE A CONFIGURAÇÃO PRETENDIDA, MELHOR RELAÇÃO CUSTO/BENEFÍCIO E UTILIZAÇÃO DE COMPONENTES 100% COMPATÍVEIS QUE FACILITAM ATUALIZAÇÕES FUTURAS. ESTAMOS FALANDO DE...",
+        options: ["MICRO DE GRIFE", "MICRO MONTADO"],
+        correct: "MICRO MONTADO"
+      },
+      {
+        id: 51,
+        points: 1,
+        title: "IMAGEM FORTE DA MARCA, GARANTIA ABRANGENTE, ASSISTÊNCIA TÉCNICA PROFISSIONAL, MAIOR CONTROLE DE QUALIDADE E DIVULGAÇÃO DE INFORMAÇÕES PELA INTERNET, INCLUSIVE COM FORNECIMENTO DE ATUALIZAÇÕES GRATUITAS DE SOFTWARE. ESTAMOS FALANDO SOBRE...",
+        options: ["MICRO DE GRIFE", "MICRO MONTADO"],
+        correct: "MICRO DE GRIFE"
+      },
+      {
+        id: 52,
+        points: 1,
+        title: "O WINDOWS E O LINUX SÃO EXEMPLOS DE SOFTWARES",
+        options: ["VERDADEIRO", "FALSO"],
+        correct: "VERDADEIRO"
+      },
+      {
+        id: 53,
+        points: 1,
+        title: "O QUE SIGNIFICA FAZER UM UPGRADE",
+        options: [
+          "UMA LIMPEZA DE DISCO",
+          "UMA DESFRAGMENTAÇÃO DE DISCO",
+          "UMA ATUALIZAÇÃO DOS COMPONENTES (UMA MELHORIA)",
+          "UMA CÓPIA DOS DADOS",
+          "NDA"
+        ],
+        correct: "UMA ATUALIZAÇÃO DOS COMPONENTES (UMA MELHORIA)"
+      },
+      {
+        id: 54,
+        points: 1,
+        title: "O QUE É UM BACKUP",
+        options: [
+          "UMA ATUZALIZAÇÃO DAS INFORMAÇÕES",
+          "UMA CÓPIA DAS INFORMAÇÕES",
+          "UMA LIMPEZA DAS INFORMAÇÕES",
+          "UMA DESFRAGMENTAÇÃO DAS INFORMAÇÕES",
+          "NDA"
+        ],
+        correct: "UMA CÓPIA DAS INFORMAÇÕES"
+      },
+      {
+        id: 55,
+        points: 1,
+        title: "DADOS PROTEGIDOS DIZ RESPEITO A...",
+        options: ["CRIPTOGRAFADO", "ATUALIZADO", "NDA"],
+        correct: "CRIPTOGRAFADO"
+      },
+      {
+        id: 56,
+        points: 1,
+        title: "UMA EMPRESA DE TECNOLOGIA DESENVOLVEU UM CATÁLOGO DIGITAL E APRESENTOU NELE SUA MISSÃO E SUA VISÃO. SOBRE ESSES CONCEITOS, ASSINALE A ALTERNATIVA CORRETA:",
+        options: [
+          "A MISSÃO REPRESENTA OS OBJETIVOS FUTUROS DA EMPRESA, ENQUANTO A VISÃO EXPLICA SUA RAZÃO DE EXISTIR NO PRESENTE.",
+          "A VISÃO DESCREVE O PROPÓSITO ATUAL DA EMPRESA, ENQUANTO A MISSÃO APRESENTA OS SONHOS E METAS QUE ELA DESEJA ALCANÇAR NO FUTURO.",
+          "A MISSÃO EXPRESSA A RAZÃO DE EXISTIR DA EMPRESA NO PRESENTE, ENQUANTO A VISÃO INDICA ONDE A ORGANIZAÇÃO DESEJA CHEGAR NO FUTURO.",
+          "TANTO A MISSÃO QUANTO A VISÃO TÊM O MESMO SIGNIFICADO E PODEM SER USADAS COMO SINÔNIMOS, JÁ QUE AMBAS TRATAM DAS METAS DA EMPRESA.",
+          "NDA"
+        ],
+        correct: "A MISSÃO EXPRESSA A RAZÃO DE EXISTIR DA EMPRESA NO PRESENTE, ENQUANTO A VISÃO INDICA ONDE A ORGANIZAÇÃO DESEJA CHEGAR NO FUTURO."
+      },
+      {
+        id: 57,
+        points: 1,
+        title: "NA INFORMÁTICA, DIFERENTE DO DRIVER (QUE É UM PROGRAMA), O QUE É UM DRIVE?",
+        options: [
+          "UM BACKUP NA NUVEM",
+          "UM SOFTWARE ANTIVÍRUS",
+          "UM DISPOSITIVO FÍSICO DE LEITURA E GRAVAÇÃO DE DADOS (COMO HD OU LEITOR DE DVD)",
+          "UM CABO DE VÍDEO",
+          "NDA"
+        ],
+        correct: "UM DISPOSITIVO FÍSICO DE LEITURA E GRAVAÇÃO DE DADOS (COMO HD OU LEITOR DE DVD)"
+      },
+      {
+        id: 58,
+        points: 1,
+        title: "QUAL O NOME DO APÊNDICE DA FONTE TIMES NEW ROMAN QUE O DIFERENCIA DA ARIAL?",
+        options: ["CORPO", "BARRA", "HIFEN", "SERIFA", "FONTE"],
+        correct: "SERIFA"
+      },
+      {
+        id: 59,
+        points: 1,
+        title: "SÃO PROGRAMAS EXECUTADOS NO COMPUTADOR?",
+        options: ["HARDWARE", "SOFTWARE", "BACKUP"],
+        correct: "SOFTWARE"
+      },
+      {
+        id: 60,
+        points: 1,
+        title: "ABRE A FERRAMENTA MEU COMPUTADOR OU WINDOWS EXPLORER",
+        options: [
+          "BANDEIRA + PAUSE",
+          "BANDEIRA + R",
+          "BANDEIRA + E",
+          "BANDEIRA + TAB",
+          "NDA"
+        ],
+        correct: "BANDEIRA + E"
+      },
+      {
+        id: 61,
+        points: 1,
+        title: "APAGA O CARACTERE ANTES DO CURSOR",
+        options: ["SETA PARA DIREITA", "DELETE", "BACKSPACE", "TAB", "BARRA DE ESPAÇO"],
+        correct: "BACKSPACE"
+      },
+      {
+        id: 62,
+        points: 1,
+        title: "PARA CRIPTOGRAFAR (PROTEGER COM SENHA) UM ARQUIVO, QUAL SEQUÊNCIA CORRETA DE MENUS DEVE SER SEGUIDA?",
+        options: [
+          "Inserir - Proteger - Criptografar com senha",
+          "Layout - Segurança - Proteger - Criptografar com senha",
+          "Arquivo - Informações - Proteger - Criptografar com senha",
+          "Exibir - Ferramentas - Proteger Dados - Criptografar com senha"
+        ],
+        correct: "Arquivo - Informações - Proteger - Criptografar com senha"
+      },
+      {
+        id: 63,
+        points: 1,
+        title: "TECLA USADA PARA CANCELAR A TAREFA ATUAL",
+        options: ["TAB", "DELETE", "BACKSPACE", "ESC", "BANDEIRA"],
+        correct: "ESC"
+      },
+      {
+        id: 64,
+        points: 1,
+        title: "LINGUAGEM DO COMPUTADOR",
+        options: ["TIMES NEW ROMAN", "BINÁRIA", "ARIAL", "UPGRADE"],
+        correct: "BINÁRIA"
+      },
+      {
+        id: 65,
+        points: 1,
+        title: "LOCAL ONDE CONECTAMOS O PROCESSADOR",
+        options: ["DUACORE", "SOCKET", "COLLER", "RAM", "HD"],
+        correct: "SOCKET"
+      },
+      {
+        id: 66,
+        points: 1,
+        title: "NA ATIVIDADE, VOCÊ UTILIZOU UMA IA (COMO GEMINI, GPT OU SIMILAR) PARA CRIAR TEXTOS PARA UM CATÁLOGO DIGITAL. ENTRE AS TAREFAS SOLICITADAS ESTAVAM:\n• CRIAR UM TÍTULO E UMA DESCRIÇÃO PARA CADA PRODUTO;\n• ELABORAR UM TEXTO DE SOBRE NÓS / QUEM SOMOS.\nCOM BASE NISSO, ASSINALE A ALTERNATIVA CORRETA:",
+        options: [
+          "O TÍTULO DEVE SER UM TEXTO LONGO QUE EXPLIQUE EM DETALHES O FUNCIONAMENTO DO PRODUTO, ENQUANTO A DESCRIÇÃO PODE SER APENAS UMA PALAVRA-CHAVE.",
+          "O TEXTO \"SOBRE NÓS\" DEVE REPETIR A DESCRIÇÃO DE CADA PRODUTO, JÁ QUE SUA FUNÇÃO É APRESENTAR O CATÁLOGO INTEIRO.",
+          "A DESCRIÇÃO E O TEXTO \"QUEM SOMOS\" TÊM A MESMA FUNÇÃO, POIS AMBOS APENAS SERVEM COMO SLOGAN DA EMPRESA.",
+          "O TÍTULO IDENTIFICA O PRODUTO OU SERVIÇO DE FORMA CLARA E BREVE, ENQUANTO A DESCRIÇÃO ACRESCENTA INFORMAÇÕES ATRATIVAS E EXPLICATIVAS SOBRE ELE."
+        ],
+        correct: "O TÍTULO IDENTIFICA O PRODUTO OU SERVIÇO DE FORMA CLARA E BREVE, ENQUANTO A DESCRIÇÃO ACRESCENTA INFORMAÇÕES ATRATIVAS E EXPLICATIVAS SOBRE ELE."
+      },
+      {
+        id: 67,
+        points: 1,
+        title: "É UM TIPO DE RAM",
+        options: ["HD", "SATA", "DDR3", "USB"],
+        correct: "DDR3"
+      },
+      {
+        id: 68,
+        points: 1,
+        title: "O TERMO EFETUAR LOGOFF DIZ RESPEITO A...",
+        options: [
+          "ENTRAR NO SISTEMA",
+          "DIGITAR A SENHA",
+          "SAIR DO SISTEMA",
+          "FAZER BACKUP",
+          "PASSAR O ANTIVIRUS"
+        ],
+        correct: "SAIR DO SISTEMA"
+      },
+      {
+        id: 69,
+        points: 1,
+        title: "O SIGNIFICADO DE E-MAIL É...",
+        options: [
+          "COPIA DOS DADOS",
+          "DADOS PROTEGIDOS",
+          "DADOS OCULTOS",
+          "CORREIO ELETRÔNICO",
+          "INTERNET RÁPIDA"
+        ],
+        correct: "CORREIO ELETRÔNICO"
+      },
+      {
+        id: 70,
+        points: 1,
+        title: "TÉCNICA DE GOLPE DIGITAL EM QUE CRIMINOSOS ENVIAM MENSAGENS OU LINKS FALSOS SE PASSANDO POR BANCOS OU EMPRESAS CONHECIDAS PARA ENGANAR O USUÁRIO E ROUBAR SENHAS OU DADOS PESSOAIS:",
+        options: ["BACKUP", "PHISHING", "UPGRADE", "HARDWARE", "NDA"],
+        correct: "PHISHING"
+      },
+      {
+        id: 71,
+        points: 1,
+        title: "QUAL EXTENSÃO PADRÃO IDENTIFICA UM DOCUMENTO SALVO NO MICROSOFT WORD?",
+        options: [".xlsx", ".pptx", ".docx", ".mp3", ".jpg"],
+        correct: ".docx"
+      },
+      {
+        id: 72,
+        points: 1,
+        title: "QUANDO SE INSTALA UM NOVO PERIFÉRICO É NECESSÁRIO INSTALAR UM PROGRAMA, DENOMINADO DE ..., PARA QUE O COMPUTADOR RECONHEÇA O REFERIDO PERIFÉRICO.",
+        options: ["HD", "DRIVE", "DRIVER", "RAM", "CPU"],
+        correct: "DRIVER"
+      },
+      {
+        id: 73,
+        points: 1,
+        title: "É A MEMÓRIA DE ACESSO ALEATÓRIO, SENDO NESSA ÁREA QUE OS DADOS DE UM PROGRAMA SÃO EXECUTADOS",
+        options: ["HD", "RAM", "CARTÃO SD", "CPU", "DRIVE"],
+        correct: "RAM"
+      },
+      {
+        id: 74,
+        points: 1,
+        title: "NOVA TECNOLOGIA DE ARMAZENAMENTO, A EVOLUÇÃO DO DISCO RÍGIDO (HD). ELE NÃO POSSUI PARTES MÓVEIS E É CONSTRUÍDO EM TORNO DE UM CIRCUITO INTEGRADO SEMICONDUTOR, O QUAL É RESPONSÁVEL PELO ARMAZENAMENTO",
+        options: ["HD", "SSD", "WINDOWS", "LINUX"],
+        correct: "SSD"
+      },
+      {
+        id: 75,
+        points: 1,
+        title: "O TERMO PODE DENOMINAR UM CONJUNTO DE PROGRAMAS OU APENAS UM PROGRAMA ESPECÍFICO",
+        options: ["HARDWARE", "SOFTWARE", "DRIVER", "NDA"],
+        correct: "SOFTWARE"
+      },
+      {
+        id: 76,
+        points: 1,
+        title: "PRINCIPAL SOFTWARE PARA O FUNCIONAMENTO DO COMPUTADOR",
+        options: ["WORD", "BLOCO DE NOTAS", "SISTEMA OPERACIONAL", "PAINT", "NDA"],
+        correct: "SISTEMA OPERACIONAL"
+      },
+      {
+        id: 77,
+        points: 1,
+        title: "SÃO EXEMPLOS DE DRIVES",
+        options: [
+          "CD DE INSTALAÇÃO DA IMPRESSORA",
+          "HD, LEITOR E GRAVADOR DE DVD",
+          "AUDIO E VIDEO",
+          "PLACA DE INTERNET E PLACA-MAE",
+          "NDA"
+        ],
+        correct: "HD, LEITOR E GRAVADOR DE DVD"
+      },
+      {
+        id: 78,
+        points: 1,
+        title: "O TERMO LOGIN DIZ RESPEITO A...",
+        options: [
+          "SAIR DO SISTEMA",
+          "GRAVAR O ARQUIVO",
+          "ENTRAR NO SISTEMA",
+          "MANDAR UM E-MAIL",
+          "NDA"
+        ],
+        correct: "ENTRAR NO SISTEMA"
+      },
+      {
+        id: 79,
+        points: 1,
+        title: "A INTERNET É...",
+        options: [
+          "BAIXAR MÚSICA",
+          "MANDAR E-MAIL",
+          "RECEBER E-MAIL",
+          "O FACEBOOK",
+          "UMA REDE MUNDIAL DE COMPUTADORES"
+        ],
+        correct: "UMA REDE MUNDIAL DE COMPUTADORES"
+      },
+      {
+        id: 80,
+        points: 1,
+        title: "NETSCROOL, ESTÁ RELACIONADO A...",
+        options: [
+          "FIXADORA DE MAIUSCULA",
+          "MUDANÇA DE CARACTERE",
+          "ROLAMENTO DO MOUSE",
+          "NUMLOCK"
+        ],
+        correct: "ROLAMENTO DO MOUSE"
+      },
+      {
+        id: 81,
+        points: 1,
+        title: "NO VIDEO A HISTÓRIA DAS COISAS ABORDOU O CONCEITO SUSTENTABILIDADE, ESSE TERMO ESTÁ RELACIONADO A...",
+        options: [
+          "EQUIPAMENTO OBSOLETO",
+          "EQUIPAMENTO DESCARTADO PORQUE ESTÁ ULTRAPASSADO",
+          "COMPUTADOR DESKTOP",
+          "USAR OS RECURSOS NATURAIS SEM AGREDIR O MEIO AMBIENTE",
+          "NDA"
+        ],
+        correct: "USAR OS RECURSOS NATURAIS SEM AGREDIR O MEIO AMBIENTE"
+      },
+      {
+        id: 82,
+        points: 1,
+        title: "SÃO TIPOS DE MONITORES DE VIDEO",
+        options: ["COOLER E CPU", "SSD E HD", "LED E CRT"],
+        correct: "LED E CRT"
+      },
+      {
+        id: 83,
+        points: 1,
+        title: "TIPO DE REDE DE RELACIONAMENTO QUE PERMITE QUE OS USUARIOS CRIEM PERFIS E OS UTILIZEM PARA SE CONECTAR A OUTROS USUÁRIOS.",
+        options: ["ENGENHARIA SOCIAL", "VÍRUS", "SPAM", "REDE SOCIAL"],
+        correct: "REDE SOCIAL"
+      },
+      {
+        id: 84,
+        points: 1,
+        title: "TERMO USADO PARA NAVEGADOR DE INTERNET",
+        options: ["CRIPTOGRAFIA", "BROWSER", "INTERNET", "BACKUP", "FACEBOOK"],
+        correct: "BROWSER"
+      },
+      {
+        id: 85,
+        points: 1,
+        title: "É UM COMPUTADOR EM FORMA DE PRANCHETA ELETRÔNICA",
+        options: ["NOTEBOOK", "DESKTOP", "SMARTPHONE", "TABLET", "IMPRESSORA"],
+        correct: "TABLET"
+      },
+      {
+        id: 86,
+        points: 1,
+        title: "O TERMO ALFANUMÉRICO REFERE-SE A...",
+        options: [
+          "ROTEADOR",
+          "HARDWARE",
+          "BROWSER",
+          "SOFTWARE",
+          "LETRAS E NÚMEROS NO TECLADO"
+        ],
+        correct: "LETRAS E NÚMEROS NO TECLADO"
+      },
+      {
+        id: 87,
+        points: 1,
+        title: "SÃO CABOS DE VIDEO",
+        options: ["FLAT E SATA", "HDMI E VGA"],
+        correct: "HDMI E VGA"
+      },
+      {
+        id: 88,
+        points: 1,
+        title: "O TECLADO É UM HARDWARE DE ENTRADA DE INFORMAÇÕES",
+        options: ["VERDADEIRO", "FALSO"],
+        correct: "VERDADEIRO"
+      },
+      {
+        id: 89,
+        points: 1,
+        title: "O MOUSE NÃO FAZ PARTE DOS DISPOSITIVOS DE ENTRADA DE INFORMAÇÕES",
+        options: ["VERDADEIRO", "FALSO"],
+        correct: "FALSO"
+      },
+      {
+        id: 90,
+        points: 1,
+        title: "O QUE ACONTECE COM A INFORMAÇÃO NUM SISTEMA COMPUTACIONAL?",
+        options: [
+          "É SALVA COM O CTRL + B",
+          "ENTRA EM OBSOLESCÊNCIA PLANEJADA",
+          "ENTRA EM OBSOLESCÊNCIA PERCEPTIVA",
+          "ENTRA - É PROCESSADA - ARMAZENADA E SAI"
+        ],
+        correct: "ENTRA - É PROCESSADA - ARMAZENADA E SAI"
+      },
+      {
+        id: 91,
+        points: 1,
+        title: "Conhecimentos Gerais: SOBRE CIDADANIA DIGITAL: Observe as afirmativas abaixo.\nI - TRATE OS OUTROS COM RESPEITO NAS REDES SOCIAIS;\nII - ALIMENTE OS TROLLS DA INTERNET, POIS ISSO TRARÁ UMA REDE MAIS TRANQUILA NO CONVIVIO;\nIII - TENHA MUITO CUIDADOS COM AS SUAS INFORMAÇÕES PESSOAIS;\nIV - NÃO PRECISO PEDIR PERMISSÃO PARA USAR CONTEÚDO DE OUTRAS PESSOAS, POIS \"A REDE\" É UM AMBIENTE LIVRE.",
+        description: "Figura estilizada contendo quatro pessoas segurando diversos ícones tecnológicos:",
+        image: "./cidadaniadigital.jpg",
+        options: [
+          "TODAS AS ALTERNATIVAS ESTÃO CORRETAS",
+          "APENAS AS ALTERNATIVAS II E IV ESTÃO CORRETAS",
+          "APENAS A ALTERNATIVA I ESTÁ CORRETA",
+          "APENAS A ALTERNATIVA III ESTÁ CORRETA",
+          "APENAS AS ALTERNATIVAS I E III ESTÃO CORRETAS"
+        ],
+        correct: "APENAS AS ALTERNATIVAS I E III ESTÃO CORRETAS"
+      },
+      {
+        id: 92,
+        points: 1,
+        title: "Conhecimentos Gerais: TERMO DADO AS PESSOAS QUE GOSTAM DE CRIAR UM AMBIENTE RUIM OU DISCUTIR COM OUTRAS PESSOAS NAS SEÇÕES DE COMENTÁRIOS OU EM QUALQUER LUGAR QUE POSSAM CAUSAR CONFUSÕES.",
+        options: ["Spammer", "Trolls", "Hacker"],
+        correct: "Trolls"
+      },
+      {
+        id: 93,
+        points: 1,
+        title: "Conhecimentos Gerais: CAPACIDADE DE PARTICIPAR ATIVAMENTE DA SOCIEDADE NO AMBIENTE DIGITAL DE FORMA POSITIVA, JUSTA, CONSCIENTE, SEGURA E ÉTICA. É SABER USAR AS FERRAMENTAS TECNOLÓGICAS PARA SE INFORMAR, SE COMUNICAR, SE EXPRESSAR, SE EDUCAR, SE DIVERTIR E SE RELACIONAR COM OS OUTROS, COM RESPEITO AOS DIREITOS E DEVERES DE TODOS. ESTAMOS FALANDO DE:",
+        options: [
+          "ETARISMO",
+          "OBSOLESCÊNCIA PLANEJADA",
+          "OBSOLESCENCIA PERCEPTIVA",
+          "CIDADANIA DIGITAL"
+        ],
+        correct: "CIDADANIA DIGITAL"
+      },
+      {
+        id: 94,
+        points: 1,
+        title: "QUANDO VOCÊ QUISER QUE TODOS OS SEUS SLIDES CONTENHAM AS MESMAS FONTES E FORMATAÇÕES, PODERÁ FAZER ESSAS ALTERAÇÕES EM UM SÓ LUGAR E ELAS SERÃO APLICADAS A TODOS OS SLIDES DE MESMO LAYOUT. QUAL O NOME DESSA FERRAMENTA?",
+        options: ["SLIDE", "CTRL + T", "SLIDE MESTRE", "BANDEIRA + SETA PRA DIREITA"],
+        correct: "SLIDE MESTRE"
+      },
+      {
+        id: 95,
+        points: 1,
+        title: "GRUPO QUE PERTENCE AS FERRAMENTAS ABAIXO.",
+        description: "Figura da ferramenta de formatações: Fonte, tamanho, negrito, itálico, sublinhado, cor da fonte",
+        image: "./grupofonte.png",
+        options: ["PARÁGRAFO", "FONTE", "DESENHO", "NDA"],
+        correct: "FONTE"
+      },
+      {
+        id: 96,
+        points: 1,
+        title: "O ATALHO CTRL + Z NOS PROGRAMAS DE EDIÇÃO DE TEXTO E APRESENTAÇÕES TEM A FUNÇÃO DE:",
+        options: [
+          "SALVAR O ARQUIVO",
+          "DESFAZER A ÚLTIMA AÇÃO",
+          "IMPRIMIR O DOCUMENTO",
+          "FECHAR O PROGRAMA",
+          "NDA"
+        ],
+        correct: "DESFAZER A ÚLTIMA AÇÃO"
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function shuffleOptions(options) {
+      const hasNDA = options.includes("NDA");
+      const base = shuffleArray(options.filter(opt => opt !== "NDA"));
+      if (hasNDA) base.push("NDA");
+      return base;
+    }
+
+    let examQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let studentName = "";
+    let studentTurma = "";
+    let remainingSeconds = TEMPO_TOTAL_SEGUNDOS;
+    let timerInterval = null;
+    let examFinished = false;
+
+    const loginScreen = document.getElementById("login-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const loginAlert = document.getElementById("login-alert");
+    const nextBtn = document.getElementById("next-btn");
+    const timerBox = document.getElementById("timer-box");
+    const timerDisplay = document.getElementById("timer-display");
+
+    function enterFullscreenSafe() {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen().catch(() => {});
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          elem.msRequestFullscreen();
+        }
+      }
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      remainingSeconds = TEMPO_TOTAL_SEGUNDOS;
+      timerBox.style.display = "block";
+      timerBox.classList.remove("warning");
+      timerDisplay.textContent = formatTime(remainingSeconds);
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+
+        if (remainingSeconds <= 10 * 60) {
+          timerBox.classList.add("warning");
+        }
+
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          timerDisplay.textContent = "00:00";
+          clearInterval(timerInterval);
+          finishExam(true);
+          return;
+        }
+
+        timerDisplay.textContent = formatTime(remainingSeconds);
+      }, 1000);
+    }
+
+    document.getElementById("start-btn").addEventListener("click", () => {
+      loginAlert.style.display = "none";
+
+      const passVal = document.getElementById("exam-password").value.trim();
+      const nameVal = document.getElementById("student-name").value.trim();
+      const turmaVal = document.getElementById("student-turma").value;
+
+      if (passVal !== SENHA_PROVA) {
+        loginAlert.textContent = "Senha incorreta! Solicite a senha de liberação ao professor.";
+        loginAlert.style.display = "block";
+        document.getElementById("exam-password").focus();
+        return;
+      }
+
+      if (!nameVal) {
+        loginAlert.textContent = "Por favor, informe seu NOME COMPLETO.";
+        loginAlert.style.display = "block";
+        document.getElementById("student-name").focus();
+        return;
+      }
+
+      if (!turmaVal) {
+        loginAlert.textContent = "Por favor, selecione a sua TURMA na lista.";
+        loginAlert.style.display = "block";
+        document.getElementById("student-turma").focus();
+        return;
+      }
+
+      studentName = nameVal;
+      studentTurma = turmaVal;
+
+      examQuestions = shuffleArray(rawQuestions).map(q => ({
+        ...q,
+        shuffledOptions: shuffleOptions(q.options)
+      }));
+
+      userAnswers = new Array(examQuestions.length).fill(null);
+      currentIndex = 0;
+      examFinished = false;
+
+      enterFullscreenSafe();
+      startTimer();
+
+      document.getElementById("student-badge").textContent = `${studentName} • ${studentTurma}`;
+      loginScreen.style.display = "none";
+      quizScreen.style.display = "block";
+      renderCurrentQuestion();
+    });
+
+    function renderCurrentQuestion() {
+      const q = examQuestions[currentIndex];
+      const total = examQuestions.length;
+      const numDisplay = currentIndex + 1;
+
+      document.getElementById("progress-text").textContent = `Questão ${numDisplay} de ${total}`;
+      document.getElementById("progress-fill").style.width = `${(numDisplay / total) * 100}%`;
+
+      nextBtn.disabled = true;
+      nextBtn.textContent = numDisplay === total ? "Enviar Avaliação" : "Próxima Questão";
+
+      const ptsLabel = q.points === 1 ? "1,00 ponto" : `${q.points.toFixed(2).replace(".", ",")} pontos`;
+
+      let html = `
+        <div class="q-header">
+          <div class="q-title">${numDisplay}. ${q.title}</div>
+          <div class="q-points">${ptsLabel}</div>
+        </div>
+      `;
+
+      if (q.readingHtml) html += q.readingHtml;
+      if (q.description) html += `<div class="q-desc">${q.description}</div>`;
+
+      if (q.image) {
+        const extraClass = q.imgClass ? q.imgClass : "";
+        html += `
+          <div class="q-image-wrap ${extraClass}">
+            <img src="${q.image}" alt="Imagem da questão ${numDisplay}" />
+          </div>
+        `;
+      }
+
+      html += `<div class="options-list">`;
+      q.shuffledOptions.forEach((optText, idx) => {
+        const inputId = `opt_${currentIndex}_${idx}`;
+        const safeVal = optText.replace(/"/g, "&quot;");
+        html += `
+          <label class="option-label" for="${inputId}">
+            <input type="radio" id="${inputId}" name="current_opt" value="${safeVal}" />
+            <span>${optText}</span>
+          </label>
+        `;
+      });
+      html += `</div>`;
+
+      const box = document.getElementById("current-question-box");
+      box.innerHTML = html;
+
+      box.querySelectorAll('input[name="current_opt"]').forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          userAnswers[currentIndex] = e.target.value;
+          box.querySelectorAll(".option-label").forEach(lbl => lbl.classList.remove("selected-opt"));
+          e.target.closest(".option-label").classList.add("selected-opt");
+          nextBtn.disabled = false;
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (userAnswers[currentIndex] === null || examFinished) return;
+
+      if (currentIndex < examQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishExam(false);
+      }
+    });
+
+    function finishExam(byTimeout = false) {
+      if (examFinished) return;
+      examFinished = true;
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+      }
+      timerBox.style.display = "none";
+
+      let totalScore = 0;
+      let correctCount = 0;
+      let answeredCount = 0;
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      examQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const wasAnswered = chosen !== null;
+        if (wasAnswered) answeredCount++;
+
+        const isCorrect = wasAnswered && chosen === q.correct;
+        if (isCorrect) {
+          totalScore += q.points;
+          correctCount++;
+        }
+
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "ok" : "err"}`;
+        item.innerHTML = `
+          <div style="font-weight: 700; color: var(--primary); margin-bottom: 4px;">
+            ${idx + 1}. ${q.title.split("\n")[0]} (${q.points.toFixed(2).replace(".", ",")} pt${q.points > 1 ? "s" : ""})
+          </div>
+          <div style="font-size: 0.92rem;"><strong>Sua resposta:</strong> ${wasAnswered ? chosen : "<em>Não respondida (tempo esgotado)</em>"}</div>
+          ${!isCorrect ? `<div style="font-size: 0.92rem; margin-top: 2px;"><strong>Resposta correta:</strong> ${q.correct}</div>` : ""}
+          <div class="review-status">${isCorrect ? "✔ Acertou" : (wasAnswered ? "✘ Errou" : "⏱ Não respondida")}</div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("pt-BR") + " às " + now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+      if (byTimeout) {
+        document.getElementById("timeout-banner").style.display = "block";
+      }
+
+      document.getElementById("final-score").textContent = `${totalScore.toFixed(2).replace(".", ",")} / 100,00 pts`;
+      document.getElementById("student-summary").innerHTML = `
+        <div><strong>Aluno(a):</strong> ${studentName}</div>
+        <div><strong>Turma:</strong> ${studentTurma}</div>
+        <div><strong>Questões respondidas:</strong> ${answeredCount} de ${examQuestions.length}</div>
+        <div><strong>Acertos:</strong> ${correctCount} de ${examQuestions.length} questões</div>
+        <div><strong>Forma de encerramento:</strong> ${byTimeout ? "Automático (tempo esgotado)" : "Enviado pelo aluno"}</div>
+        <div><strong>Concluído em:</strong> ${dateStr}</div>
+      `;
+
+      quizScreen.style.display = "none";
+      resultScreen.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("toggle-review-btn").addEventListener("click", () => {
+      const rev = document.getElementById("review-container");
+      rev.style.display = rev.style.display === "none" ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
